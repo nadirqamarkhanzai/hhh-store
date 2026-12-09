@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HHH Store - Your trusted wholesale and distribution marketplace.">
+  <title>HHH Store | Wholesale & Distribution Marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="header-main container">
+      <a class="brand" href="#top" aria-label="HHH Store home">
+        <span class="brand-mark"><span>H</span><span>H</span><span>H</span></span>
+        <span class="brand-name">HHH <b>Store</b></span>
+      </a>
+      <div class="header-actions">
+        <button class="region-btn" type="button" aria-label="Region and currency">
+          <span class="flag">🇵🇰</span><span><strong>PK</strong><small>English · PKR</small></span>
+        </button>
+        <button class="icon-btn" type="button" aria-label="Notifications" data-toast="No new notifications">🔔<span class="notification-dot"></span></button>
+        <button class="text-action sign-in" type="button" data-modal="login">Sign in</button>
+        <button class="primary-small" type="button" data-modal="register">Create account</button>
+        <button class="icon-btn" type="button" aria-label="Shopping cart" data-toast="Your cart is empty">🛒<span class="cart-count">0</span></button>
+        <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <nav class="nav-bar" aria-label="Main navigation">
+      <div class="container nav-inner">
+        <button class="all-categories" type="button" id="categoryMenuButton"><span class="grid-icon">▦</span> All Categories <span class="chevron">⌄</span></button>
+        <div class="nav-links">
+          <a href="#manufacturers">Verified Manufacturers</a>
+          <a href="#dropshipping">Dropshipping</a>
+          <a href="#about">About HHH Store</a>
+          <a href="#help">Help Center</a>
+          <a href="#about" class="sell-link">Sell on HHH Store</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-glow"></div>
+      <div class="container hero-inner">
+        <div class="hero-content reveal">
+          <span class="eyebrow">B2B WHOLESALE MARKETPLACE</span>
+          <h1>Welcome to <span>HHH Store</span></h1>
+          <p class="hero-subtitle">Your Trusted Wholesale &amp; Distribution Marketplace</p>
+          <p class="hero-copy">Discover quality products, connect with trusted suppliers, and grow your business with HHH Store.</p>
+
+          <div class="search-panel">
+            <div class="search-tabs" role="tablist">
+              <button class="search-tab active" type="button" role="tab" data-search-type="Products">Products</button>
+              <button class="search-tab" type="button" role="tab" data-search-type="Manufacturers">Manufacturers</button>
+              <button class="search-tab" type="button" role="tab" data-search-type="Worldwide">Worldwide</button>
+            </div>
+            <form class="search-form" id="marketSearch">
+              <input id="searchInput" type="search" placeholder="What are you looking for?" aria-label="Search marketplace">
+              <button class="search-button" type="submit"><span>⌕</span> Search</button>
+            </form>
+            <div class="popular-row">
+              <span>Popular:</span>
+              <button type="button" data-search="Watches">Watches</button>
+              <button type="button" data-search="Squishy Toys">Squishy Toys</button>
+              <button type="button" data-search="Hoodies">Hoodies</button>
+              <button type="button" data-search="Electronics">Electronics</button>
+              <button type="button" data-search="Fashion Accessories">Fashion Accessories</button>
+              <button type="button" data-search="Home Products">Home Products</button>
+            </div>
+          </div>
+
+          <label class="image-search" for="heroImageSearch">
+            <span class="camera-icon">▧</span>
+            <span><strong>Try our Image Search</strong><small>Search with File</small></span>
+            <input id="heroImageSearch" type="file" accept="image/*">
+          </label>
+          <div id="imagePreview" class="image-preview" hidden></div>
+        </div>
+        <div class="hero-visual reveal">
+          <div class="hero-arch">
+            <img src="https://images.unsplash.com/photo-1556740749-887f6717d7e4?auto=format&fit=crop&w=900&q=85" alt="Business partners in a showroom">
+          </div>
+          <div class="floating-card card-one"><span>✓</span><div><strong>Verified partners</strong><small>Trade with confidence</small></div></div>
+          <div class="floating-card card-two"><strong>1.2K+</strong><small>New arrivals this week</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="promo-strip container reveal" aria-label="Marketplace promotions">
+      <div class="promo-track" id="promoTrack">
+        <article class="promo-card promo-green">
+          <div><span class="promo-kicker">DIRECT FROM FACTORY</span><h3>Discover Verified<br>Manufacturers</h3><button type="button" data-scroll="#manufacturers">Explore Now →</button></div>
+          <img src="https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&fit=crop&w=500&q=80" alt="Manufacturing facility">
+        </article>
+        <article class="promo-card promo-blue">
+          <div><span class="promo-kicker">GLOBAL SOURCING</span><h3>Request for<br>Quotation</h3><button type="button" data-scroll="#rfq">Get Started →</button></div>
+          <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=500&q=80" alt="Warehouse logistics">
+        </article>
+        <article class="promo-card promo-yellow">
+          <div><span class="promo-kicker">MAKE IT YOURS</span><h3>Fast Customization</h3><button type="button" data-scroll="#customization">Get Started →</button></div>
+          <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=500&q=80" alt="Custom retail products">
+        </article>
+      </div>
+      <button class="carousel-arrow prev" type="button" data-carousel="prev" aria-label="Previous promotion">‹</button>
+      <button class="carousel-arrow next" type="button" data-carousel="next" aria-label="Next promotion">›</button>
+    </section>
+
+    <section class="section container" id="categories">
+      <div class="section-heading">
+        <div><span class="section-kicker">EXPLORE THE MARKET</span><h2>Categories for You</h2></div>
+        <a href="#featured" class="view-all">View all categories →</a>
+      </div>
+      <div class="category-grid" id="categoryGrid"></div>
+    </section>
+
+    <section class="section featured-section" id="featured">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="section-kicker">CURATED FOR BUSINESS</span><h2>Featured Products</h2></div>
+          <span class="demo-label">Demonstration data</span>
+        </div>
+        <div class="filter-bar">
+          <div class="filter-left">
+            <select id="categoryFilter" aria-label="Filter by category"><option value="all">All Categories</option></select>
+            <select id="priceFilter" aria-label="Filter by price"><option value="all">All Prices</option><option value="low">Under $100</option><option value="mid">$100 - $500</option><option value="high">$500+</option></select>
+            <select id="verifyFilter" aria-label="Filter by verification"><option value="all">All Suppliers</option><option value="verified">Verified Suppliers</option></select>
+          </div>
+          <select id="sortFilter" aria-label="Sort products"><option value="popular">Most Popular</option><option value="price-low">Price: Low to High</option><option value="price-high">Price: High to Low</option></select>
+        </div>
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <section class="section container" id="manufacturers">
+      <div class="manufacturer-banner reveal">
+        <div>
+          <span class="section-kicker light">GLOBAL MANUFACTURER NETWORK</span>
+          <h2>Connect with 34K+<br>Verified Manufacturers</h2>
+          <p>This reference number reflects marketplace inspiration, not a verified HHH Store supplier count.</p>
+          <button type="button" data-scroll="#supplierSection">Discover Manufacturers →</button>
+        </div>
+        <div class="banner-fact"><strong>34K+</strong><span>Reference network</span></div>
+      </div>
+      <div id="supplierSection" class="supplier-heading">
+        <div><span class="section-kicker">SUPPLIER DISCOVERY</span><h2>Verified Manufacturers</h2><p>Connect with trusted suppliers and grow your business</p></div>
+        <div class="supplier-search"><span>⌕</span><input id="supplierSearch" type="search" placeholder="Search manufacturers or specialties"></div>
+      </div>
+      <div class="supplier-grid" id="supplierGrid"></div>
+    </section>
+
+    <section class="section rfq-section" id="rfq">
+      <div class="container rfq-layout">
+        <div class="rfq-copy reveal">
+          <span class="section-kicker light">REQUEST FOR QUOTATION</span>
+          <h2>Tell us what you need.<br><span>Get competitive offers.</span></h2>
+          <p>Share your buying requirements and organize supplier conversations in one place.</p>
+          <ul class="rfq-benefits">
+            <li><b>01</b><span><strong>Describe your demand</strong><small>Add quantity, target price and destination.</small></span></li>
+            <li><b>02</b><span><strong>Upload specifications</strong><small>Attach images or technical documents.</small></span></li>
+            <li><b>03</b><span><strong>Compare responses</strong><small>Prepare to evaluate suitable suppliers.</small></span></li>
+          </ul>
+        </div>
+        <form class="rfq-form reveal" id="rfqForm" novalidate>
+          <div class="form-heading"><h3>Submit Purchasing Requirements</h3><span>Free RFQ</span></div>
+          <div class="form-grid">
+            <label>Product Name *<input name="productName" type="text" required placeholder="e.g. Smart watches"></label>
+            <label>Product Category *<select name="category" required><option value="">Select category</option><option>Apparel & Accessories</option><option>Consumer Electronics</option><option>Home & Garden</option><option>Beauty</option><option>Industrial Machinery</option><option>Other</option></select></label>
+            <label class="full">Product Description *<textarea name="description" required rows="3" placeholder="Specifications, materials, colors or certifications"></textarea></label>
+            <label>Required Quantity *<input name="quantity" type="text" required placeholder="e.g. 500 pieces"></label>
+            <label>Target Price (USD)<input name="targetPrice" type="text" placeholder="e.g. $8.50 / piece"></label>
+            <label>Destination Country *<input name="destination" type="text" required placeholder="Pakistan"></label>
+            <label>Contact Name *<input name="contactName" type="text" required placeholder="Full name"></label>
+            <label>Email Address *<input name="email" type="email" required placeholder="name@company.com"></label>
+            <label>Contact Number *<input name="phone" type="tel" required placeholder="+92 300 0000000"></label>
+            <label class="full upload-zone">Optional File Upload<input name="attachments" type="file" accept=".jpg,.jpeg,.png,.pdf,.doc,.docx"><span>Drop a file here or <b>browse</b><small>Images or specification documents</small></span></label>
+          </div>
+          <button class="submit-rfq" type="submit">Submit Request →</button>
+          <p class="form-status" id="rfqStatus" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section container service-grid" id="dropshipping">
+      <article class="service-card dropship reveal">
+        <div class="service-copy"><span class="section-kicker">LOW-RISK GROWTH</span><h2>Start Your Business with Dropshipping</h2><p>Source products, connect with suppliers, and explore streamlined order fulfillment opportunities.</p><button type="button" data-scroll="#featured">Explore Dropshipping →</button></div>
+        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=700&q=85" alt="Dropshipping ecommerce">
+      </article>
+      <article class="service-card customization reveal" id="customization">
+        <div class="service-copy"><span class="section-kicker">BRAND DIFFERENTIATION</span><h2>Fast Customization &amp; Private Label</h2><p>Create distinctive packaging, branding, bulk production, and personalized products.</p><button type="button" data-modal="rfq">Contact Supplier →</button></div>
+        <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=700&q=85" alt="Product customization workspace">
+      </article>
+    </section>
+
+    <section class="section global-section" id="global">
+      <div class="container">
+        <div class="section-heading centered">
+          <div><span class="section-kicker">SOURCING WITHOUT BORDERS</span><h2>Explore Global Suppliers</h2><p>Find the right products and business partners around the world</p></div>
+        </div>
+        <div class="region-filter" id="regionFilter"><button class="active" type="button" data-region="all">All regions</button><button type="button" data-region="asia">Asia</button><button type="button" data-region="middle-east">Middle East</button><button type="button" data-region="europe">Europe</button></div>
+        <div class="country-grid" id="countryGrid"></div>
+      </div>
+    </section>
+
+    <section class="section container benefits-section" id="benefits">
+      <div class="section-heading centered">
+        <div><span class="section-kicker">BUILT FOR BUSINESS BUYERS</span><h2>Why Choose HHH Store</h2></div>
+      </div>
+      <div class="benefit-grid">
+        <article><span class="benefit-icon">✓</span><h3>Supplier Discovery</h3><p>Explore manufacturers and specialists across a wide range of categories.</p></article>
+        <article><span class="benefit-icon">₨</span><h3>Wholesale Pricing</h3><p>Compare competitive sample pricing and negotiate bulk quantities.</p></article>
+        <article><span class="benefit-icon">◎</span><h3>Global Product Discovery</h3><p>Discover products and business opportunities across international markets.</p></article>
+        <article><span class="benefit-icon">✉</span><h3>Business Communication</h3><p>Prepare requirements and establish structured buyer-supplier conversations.</p></article>
+        <article><span class="benefit-icon">◫</span><h3>Customization Opportunities</h3><p>Find options for private labels, packaging, and product personalization.</p></article>
+        <article><span class="benefit-icon">?</span><h3>Buyer Support</h3><p>Use our help center and RFQ resources to find your next sourcing step.</p></article>
+      </div>
+    </section>
+
+    <section class="section trending-section" id="trending">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="section-kicker">BEST DEALS THIS WEEK</span><h2>Trending Products &amp; Wholesale Deals</h2></div>
+          <button class="view-all button-link" type="button" data-scroll="#featured">View all products →</button>
+        </div>
+        <div class="trending-grid" id="trendingGrid"></div>
+        <div class="popular-tags"><span>Popular searches</span><button type="button" data-search="Wireless Audio">Wireless Audio</button><button type="button" data-search="Fitness Wear">Fitness Wear</button><button type="button" data-search="Kitchen Tools">Kitchen Tools</button><button type="button" data-search="Phone Accessories">Phone Accessories</button></div>
+      </div>
+    </section>
+
+    <section class="section container about-section" id="about">
+      <div class="about-image reveal">
+        <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=85" alt="HHH Store business team">
+        <div class="about-stat"><strong>One marketplace</strong><span>for smarter sourcing</span></div>
+      </div>
+      <div class="about-copy reveal">
+        <span class="section-kicker">ABOUT HHH STORE</span>
+        <h2>Building better connections for global trade</h2>
+        <p>HHH Store aims to connect buyers, wholesalers, retailers, distributors, and suppliers through a convenient online marketplace.</p>
+        <p>Our vision is to simplify product discovery, wholesale opportunities, and supplier relationships for businesses of every size.</p>
+        <button type="button" data-scroll="#categories">Learn More →</button>
+      </div>
+    </section>
+
+    <section class="section help-section" id="help">
+      <div class="container help-layout">
+        <div class="faq-column reveal">
+          <span class="section-kicker">HELP CENTER</span>
+          <h2>How can we help?</h2>
+          <div class="faq-list">
+            <details open><summary>How do I create a HHH Store account?<span>+</span></summary><p>Use the “Create account” button and choose a Buyer or Supplier account type.</p></details>
+            <details><summary>How can I submit a product inquiry?<span>+</span></summary><p>Open any product card and use “View Details,” or submit a requirement in our RFQ form.</p></details>
+            <details><summary>Can I request a wholesale quotation?<span>+</span></summary><p>Yes. Complete the RFQ form with quantity, target price, destination, and specifications.</p></details>
+            <details><summary>How do I communicate with a supplier?<span>+</span></summary><p>Use the Contact Supplier action on a manufacturer or product card to prepare an inquiry.</p></details>
+            <details><summary>Where can I check delivery information?<span>+</span></summary><p>Delivery details and trade terms are demonstration fields until live supplier operations are connected.</p></details>
+          </div>
+        </div>
+        <form class="support-card reveal" id="supportForm" novalidate>
+          <h3>Get direct support</h3><p>Send us a message and our assistance team will respond.</p>
+          <label>Name<input name="name" type="text" required placeholder="Your name"></label>
+          <label>Email<input name="email" type="email" required placeholder="you@example.com"></label>
+          <label>Message<textarea name="message" required rows="4" placeholder="How can we help?"></textarea></label>
+          <button type="submit">Contact Us →</button>
+          <p class="form-status" id="supportStatus"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="newsletter">
+      <div class="container newsletter-inner reveal">
+        <div><span>STAY INFORMED</span><h2>Stay Updated with HHH Store</h2><p>Receive new product insights, marketplace updates, and wholesale opportunities.</p></div>
+        <form id="newsletterForm" novalidate><input type="email" required aria-label="Email address" placeholder="Enter your email address"><button type="submit">Subscribe →</button></form>
+        <p class="form-status" id="newsletterStatus"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand brand-footer" href="#top"><span class="brand-mark"><span>H</span><span>H</span><span>H</span></span><span class="brand-name">HHH <b>Store</b></span></a>
+        <p>A modern marketplace for wholesale product discovery, supplier connections, and global business growth.</p>
+        <div class="socials"><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="Instagram">◎</a><a href="#" aria-label="LinkedIn">in</a><a href="#" aria-label="YouTube">▶</a><a href="#" aria-label="WhatsApp">W</a></div>
+      </div>
+      <div><h3>Marketplace</h3><a href="#featured">Products</a><a href="#categories">Categories</a><a href="#manufacturers">Verified Manufacturers</a><a href="#dropshipping">Dropshipping</a></div>
+      <div><h3>Company</h3><a href="#about">About Us</a><a href="#help">Help Center</a><a href="#help">Contact Us</a><a href="#about">Sell on HHH Store</a></div>
+      <div><h3>Legal &amp; Region</h3><a href="#">Privacy Policy</a><a href="#">Terms &amp; Conditions</a><button class="footer-region" type="button"><span>🇵🇰</span> Pakistan · PKR · English</button></div>
+    </div>
+    <div class="container footer-bottom"><p>© 2026 HHH Store. All Rights Reserved.</p><a href="#top">Back to top ↑</a></div>
+  </footer>
+
+  <button class="whatsapp-float" type="button" aria-label="WhatsApp support" data-toast="WhatsApp: Configure your support number">W</button>
+
+  <div class="modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="auth-card">
+      <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+      <div class="auth-tabs"><button class="active" type="button" data-auth-tab="login">Sign In</button><button type="button" data-auth-tab="register">Create Account</button></div>
+      <form id="loginForm" class="auth-form active" novalidate>
+        <h2 id="authTitle">Welcome back</h2><p>Sign in to manage your marketplace activity.</p>
+        <label>Email Address<input type="email" required placeholder="name@company.com"></label>
+        <label>Password<span class="password-wrap"><input type="password" required minlength="6" placeholder="Enter your password"><button type="button" class="password-toggle" aria-label="Show password">Show</button></span></label>
+        <div class="auth-options"><label><input type="checkbox"> Remember me</label><button type="button" data-toast="Password recovery would be connected to your account system">Forgot Password?</button></div>
+        <button class="auth-submit" type="submit">Sign In →</button>
+        <p class="form-status" id="loginStatus"></p>
+      </form>
+      <form id="registerForm" class="auth-form" novalidate>
+        <h2>Create your account</h2><p>Join the HHH Store business community.</p>
+        <div class="auth-grid">
+          <label>First Name<input type="text" required placeholder="First name"></label>
+          <label>Last Name<input type="text" required placeholder="Last name"></label>
+          <label>Email Address<input type="email" required placeholder="name@company.com"></label>
+          <label>Contact Number<input type="tel" required placeholder="+92 300 0000000"></label>
+          <label>Country<select required><option value="">Select country</option><option>Pakistan</option><option>China</option><option>Turkey</option><option>UAE</option><option>Bangladesh</option><option>India</option></select></label>
+          <label>Account Type<select required><option value="">Select type</option><option>Buyer</option><option>Supplier</option></select></label>
+          <label class="full">Password<span class="password-wrap"><input type="password" required minlength="6" placeholder="Minimum 6 characters"><button type="button" class="password-toggle" aria-label="Show password">Show</button></span></label>
+        </div>
+        <button class="auth-submit" type="submit">Create Account →</button>
+        <p class="form-status" id="registerStatus"></p>
+      </form>
+      <small class="demo-note">Frontend demonstration — authentication is ready for backend integration.</small>
+    </div>
+  </div>
+
+  <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="productModalTitle" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="product-modal-card" id="productModalCard"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
