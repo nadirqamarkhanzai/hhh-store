@@ -113,6 +113,27 @@ function openProductModal(name) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  const page = location.pathname.replace(/\/$/, "") || "/";
+  const pageSections = {
+    "/products": ["categories", "featured", "trending"],
+    "/suppliers": ["manufacturers", "global"],
+    "/sourcing": ["rfq", "dropshipping"],
+    "/about": ["benefits", "about", "location"],
+    "/help": ["help"],
+    "/contact": ["help", "location"]
+  };
+  const pageNames = {"/":"HHH Store | Wholesale & Distribution Marketplace", "/products":"Products | HHH Store", "/suppliers":"Suppliers | HHH Store", "/sourcing":"Sourcing | HHH Store", "/about":"About HHH Store", "/help":"Help Center | HHH Store", "/contact":"Contact HHH Store"};
+  document.title = pageNames[page] || pageNames["/"];
+  if (pageSections[page]) {
+    const visibleSections = new Set(pageSections[page]);
+    document.querySelectorAll("main > section[id]").forEach(section => {
+      if (!visibleSections.has(section.id)) section.classList.add("page-hidden");
+    });
+    document.querySelectorAll(".nav-links a[href]").forEach(link => {
+      if (link.getAttribute("href") === page) link.setAttribute("aria-current", "page");
+    });
+  }
+
   renderCategories();
   renderProducts();
   renderSuppliers();
@@ -150,7 +171,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.querySelectorAll("[data-scroll]").forEach(button => button.addEventListener("click", () => document.querySelector(button.dataset.scroll)?.scrollIntoView({behavior:"smooth"})));
 
-  document.querySelector("#categoryMenuButton").addEventListener("click", () => document.querySelector("#categories").scrollIntoView({behavior:"smooth"}));
+  document.querySelector("#categoryMenuButton")?.addEventListener("click", () => document.querySelector("#categories").scrollIntoView({behavior:"smooth"}));
   document.querySelector(".menu-toggle").addEventListener("click", e => {
     const nav = document.querySelector(".nav-bar");
     nav.classList.toggle("open");
@@ -251,13 +272,15 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   document.querySelector("#loginForm").addEventListener("submit", e => {
     e.preventDefault();
-    if (!e.currentTarget.checkValidity()) { e.currentTarget.reportValidity(); return; }
-    setStatus("loginStatus","Sign-in demo successful. Connect a backend to authenticate.");
+    const form = e.currentTarget;
+    if (!form.reportValidity()) return;
+    submitAuthForm(form, "loginStatus", "/api/login", "Signed in successfully.");
   });
   document.querySelector("#registerForm").addEventListener("submit", e => {
     e.preventDefault();
-    if (!e.currentTarget.checkValidity()) { e.currentTarget.reportValidity(); return; }
-    setStatus("registerStatus","Account demo submitted. Backend integration is required.");
+    const form = e.currentTarget;
+    if (!form.reportValidity()) return;
+    submitAuthForm(form, "registerStatus", "/api/register", "Your account has been created.");
   });
 
   const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
@@ -278,4 +301,29 @@ function setStatus(id,message,error=false) {
   const status = document.querySelector(`#${id}`);
   status.textContent = message;
   status.classList.toggle("error",error);
+}
+
+async function submitAuthForm(form, statusId, endpoint, successMessage) {
+  const submitButton = form.querySelector('[type="submit"]');
+  const originalText = submitButton.textContent;
+  submitButton.disabled = true;
+  submitButton.textContent = "Please wait…";
+  setStatus(statusId, "");
+  try {
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "same-origin",
+      body: JSON.stringify(Object.fromEntries(new FormData(form)))
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || "Could not complete your request.");
+    setStatus(statusId, `${successMessage} Welcome, ${result.user.firstName}.`);
+    form.reset();
+  } catch (error) {
+    setStatus(statusId, error.message || "Could not reach the server. Please try again.", true);
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = originalText;
+  }
 }
