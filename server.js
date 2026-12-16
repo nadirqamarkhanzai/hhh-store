@@ -8,6 +8,7 @@ const bcrypt = require("bcryptjs");
 const helmet = require("helmet");
 const { rateLimit } = require("express-rate-limit");
 const { DatabaseSync } = require("node:sqlite");
+const createChatHandler = require("./chat-handler");
 
 const app = express();
 const port = Number(process.env.PORT) || 3000;
@@ -241,6 +242,8 @@ app.post("/api/logout", (req, res, next) => {
     res.status(204).end();
   });
 });
+
+app.post("/api/chat", createChatHandler());
 
 app.get(["/", "/products", "/suppliers", "/sourcing", "/about", "/help", "/contact"], (req, res) => res.sendFile(path.join(__dirname, "index.html")));
 app.get("/index.html", (req, res) => res.sendFile(path.join(__dirname, "index.html")));

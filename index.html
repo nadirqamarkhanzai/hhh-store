@@ -299,6 +299,35 @@
     <div class="container footer-bottom"><p>© 2026 HHH Store. All Rights Reserved.</p><a href="#top">Back to top ↑</a></div>
   </footer>
 
+  <section class="chat-widget" aria-label="HHH Store AI assistant">
+    <div class="chat-panel" id="chatPanel" role="dialog" aria-label="Chat with HHH Assistant" aria-modal="false" hidden>
+      <header class="chat-header">
+        <div class="chat-avatar" aria-hidden="true">H</div>
+        <div class="chat-heading"><strong>HHH Assistant</strong><span><i></i> Here to help</span></div>
+        <button class="chat-close" id="chatClose" type="button" aria-label="Close chat">×</button>
+      </header>
+      <div class="chat-messages" id="chatMessages" role="log" aria-live="polite" aria-relevant="additions text">
+        <div class="chat-message assistant-message"><p>Hi! I can help you explore products, understand MOQs, and prepare questions for suppliers. What are you looking for?</p></div>
+      </div>
+      <div class="chat-suggestions" id="chatSuggestions">
+        <button type="button">How does HHH Store work?</button>
+        <button type="button">Help me find a supplier</button>
+      </div>
+      <form class="chat-form" id="chatForm">
+        <label class="sr-only" for="chatInput">Message HHH Assistant</label>
+        <textarea id="chatInput" name="message" rows="1" maxlength="2000" placeholder="Ask about products or suppliers…" required></textarea>
+        <button type="submit" id="chatSend" aria-label="Send message" title="Send message">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-5 16-3-7-8-1Zm8 1 4-4"/></svg>
+        </button>
+      </form>
+      <p class="chat-disclaimer">AI can make mistakes. Don’t share passwords or payment details.</p>
+    </div>
+    <button class="chat-launcher" id="chatLauncher" type="button" aria-expanded="false" aria-controls="chatPanel">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.2-3A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg>
+      <span>Ask HHH</span>
+    </button>
+  </section>
+
   <a class="whatsapp-float" href="https://wa.me/923112425497" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp at +92 311 2425497" title="WhatsApp: +92 311 2425497">W</a>
 
   <div class="modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle" hidden>

@@ -270,6 +270,98 @@ document.addEventListener("DOMContentLoaded", () => {
     setStatus("newsletterStatus","You’re subscribed to HHH Store updates.");
     e.currentTarget.reset();
   });
+  const chatPanel = document.querySelector("#chatPanel");
+  const chatLauncher = document.querySelector("#chatLauncher");
+  const chatClose = document.querySelector("#chatClose");
+  const chatForm = document.querySelector("#chatForm");
+  const chatInput = document.querySelector("#chatInput");
+  const chatMessages = document.querySelector("#chatMessages");
+  const chatSend = document.querySelector("#chatSend");
+  const chatSuggestions = document.querySelector("#chatSuggestions");
+  const chatHistory = [];
+
+  function addChatMessage(role, content, extraClass = "") {
+    const message = document.createElement("div");
+    message.className = `chat-message ${role === "user" ? "user-message" : "assistant-message"} ${extraClass}`.trim();
+    const text = document.createElement("p");
+    text.textContent = content;
+    message.append(text);
+    chatMessages.append(message);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+    return message;
+  }
+
+  function setChatOpen(open) {
+    chatPanel.hidden = !open;
+    chatLauncher.setAttribute("aria-expanded", String(open));
+    if (open) chatInput.focus();
+  }
+
+  async function sendChatMessage(rawMessage) {
+    const content = rawMessage.trim();
+    if (!content || chatSend.disabled) return;
+
+    chatSuggestions.hidden = true;
+    addChatMessage("user", content);
+    chatHistory.push({ role: "user", content });
+    chatInput.value = "";
+    chatInput.style.height = "auto";
+    chatInput.disabled = true;
+    chatSend.disabled = true;
+    const typing = addChatMessage("assistant", "HHH Assistant is thinking…", "chat-typing");
+
+    try {
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify({ messages: chatHistory.slice(-12) })
+      });
+      let result;
+      try { result = await response.json(); } catch { result = {}; }
+      if (!response.ok) throw new Error(result.error || "The assistant is unavailable right now. Please try again.");
+      if (typeof result.reply !== "string" || !result.reply.trim()) throw new Error("The assistant returned an empty reply. Please try again.");
+      typing.remove();
+      chatHistory.push({ role: "assistant", content: result.reply });
+      addChatMessage("assistant", result.reply);
+    } catch (error) {
+      typing.remove();
+      chatHistory.pop();
+      addChatMessage("assistant", error.message || "Could not reach the assistant. Please try again.", "chat-error");
+    } finally {
+      chatInput.disabled = false;
+      chatSend.disabled = false;
+      chatInput.focus();
+    }
+  }
+
+  chatLauncher.addEventListener("click", () => setChatOpen(chatPanel.hidden));
+  chatClose.addEventListener("click", () => { setChatOpen(false); chatLauncher.focus(); });
+  chatForm.addEventListener("submit", e => {
+    e.preventDefault();
+    sendChatMessage(chatInput.value);
+  });
+  chatInput.addEventListener("keydown", e => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      chatForm.requestSubmit();
+    }
+  });
+  chatInput.addEventListener("input", () => {
+    chatInput.style.height = "auto";
+    chatInput.style.height = `${Math.min(chatInput.scrollHeight, 100)}px`;
+  });
+  chatSuggestions.addEventListener("click", e => {
+    const suggestion = e.target.closest("button");
+    if (suggestion) sendChatMessage(suggestion.textContent);
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && !chatPanel.hidden) {
+      setChatOpen(false);
+      chatLauncher.focus();
+    }
+  });
+
   document.querySelector("#loginForm").addEventListener("submit", e => {
     e.preventDefault();
     const form = e.currentTarget;
